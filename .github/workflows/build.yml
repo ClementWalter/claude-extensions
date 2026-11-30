@@ -9,7 +9,7 @@ on:
   workflow_dispatch:
   push:
     branches: [main]
-    paths: [build.py, template.html, tests/**]
+    paths: [build.py, template.html, style.css, tests/**]
 
 permissions:
   contents: read

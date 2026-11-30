@@ -72,6 +72,10 @@ def test_card_name_links_to_its_anchor(b):
     assert '<a class="anchor" href="#demo"' in b.card_html("demo-cli", manifest())
 
 
+def test_css_link_carries_content_hash(b):
+    assert 'href="style.css?v=' in b.versioned_css('<link href="style.css">', b"body{}")
+
+
 def test_card_expands_risk_preset(b):
     assert "private, unofficial API" in b.card_html("demo-cli", manifest(risk="unofficial-api"))
 

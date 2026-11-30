@@ -101,7 +101,8 @@ h2 { font-size: 1.5rem; margin: 40px 0 12px; }
 
 .card h3 { margin: 0 0 4px; font-size: 1.2rem; }
 /* The name is a link to the card; it reads as a title until hovered. */
-.card { scroll-margin-top: 16px; }
+/* Clears the sticky view toolbar when a link scrolls to a card. */
+.card { scroll-margin-top: 72px; }
 .card .anchor { color: inherit; text-decoration: none; }
 .card .anchor:hover, .card .anchor:focus-visible { text-decoration: underline; }
 .card .anchor::after { content: " #"; color: var(--muted); opacity: 0; transition: opacity 0.15s; }

@@ -25,6 +25,7 @@ index.html is up to date without writing it.
 from __future__ import annotations
 
 import argparse
+import hashlib
 import html
 import json
 import logging
@@ -41,6 +42,7 @@ log = logging.getLogger("site")
 OWNER = "ClementWalter"
 ROOT = Path(__file__).resolve().parent
 TEMPLATE = ROOT / "template.html"
+STYLE = ROOT / "style.css"
 OUTPUT = ROOT / "index.html"
 API = "https://api.github.com"
 UA = "claude-extensions-site"
@@ -221,6 +223,12 @@ def page_html(extensions: list[dict], template: str) -> str:
     return template.replace("{{nav}}", "".join(nav)).replace("{{groups}}", "\n".join(sections))
 
 
+def versioned_css(page: str, css: bytes) -> str:
+    """Point the stylesheet link at its content hash, so browsers drop a stale cached copy."""
+    digest = hashlib.sha256(css).hexdigest()[:10]
+    return page.replace('href="style.css"', f'href="style.css?v={digest}"')
+
+
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument("--check", action="store_true", help="Exit 1 if index.html is stale; write nothing.")
@@ -228,7 +236,7 @@ def main(argv: list[str] | None = None) -> int:
     logging.basicConfig(level=logging.INFO, format="%(message)s", stream=sys.stderr)
     try:
         exts = released_extensions(token())
-        page = page_html(exts, TEMPLATE.read_text())
+        page = versioned_css(page_html(exts, TEMPLATE.read_text()), STYLE.read_bytes())
     except SiteError as e:
         log.error("%s", e)
         return 1
