@@ -68,6 +68,10 @@ def test_card_id_drops_cli_suffix(b):
     assert 'id="demo"' in b.card_html("demo-cli", manifest())
 
 
+def test_card_name_links_to_its_anchor(b):
+    assert '<a class="anchor" href="#demo"' in b.card_html("demo-cli", manifest())
+
+
 def test_card_expands_risk_preset(b):
     assert "private, unofficial API" in b.card_html("demo-cli", manifest(risk="unofficial-api"))
 

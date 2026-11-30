@@ -174,9 +174,12 @@ def card_html(repo: str, manifest: dict) -> str:
     risk = site.get("risk")
     risk = RISKS.get(risk, risk)
     download = f"https://github.com/{OWNER}/{repo}/releases/latest/download/{repo}.mcpb"
+    anchor = repo.removesuffix("-cli")
+    # The name links to the card itself, so a click gives a shareable URL.
+    name = html.escape(manifest["display_name"], quote=False)
     lines = [
-        f'      <article class="card" id="{repo.removesuffix("-cli")}">',
-        f"        <h3>{html.escape(manifest['display_name'], quote=False)}</h3>",
+        f'      <article class="card" id="{anchor}">',
+        f'        <h3><a class="anchor" href="#{anchor}" title="Link to this extension">{name}</a></h3>',
         f'        <p class="desc">{inline(manifest["description"])}</p>',
         '        <p class="label">What you need</p>',
         '        <ul class="needs">' + "".join(f"<li>{inline(n)}</li>" for n in site["needs"]) + "</ul>",

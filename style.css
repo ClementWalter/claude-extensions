@@ -100,6 +100,19 @@ h2 { font-size: 1.5rem; margin: 40px 0 12px; }
 }
 
 .card h3 { margin: 0 0 4px; font-size: 1.2rem; }
+/* The name is a link to the card; it reads as a title until hovered. */
+.card { scroll-margin-top: 16px; }
+.card .anchor { color: inherit; text-decoration: none; }
+.card .anchor:hover, .card .anchor:focus-visible { text-decoration: underline; }
+.card .anchor::after { content: " #"; color: var(--muted); opacity: 0; transition: opacity 0.15s; }
+.card .anchor:hover::after, .card .anchor:focus-visible::after { opacity: 1; }
+.card:target { border-color: var(--accent); box-shadow: 0 0 0 2px var(--accent); }
+.copied {
+  position: fixed; left: 50%; bottom: 24px; transform: translateX(-50%);
+  background: var(--accent); color: var(--accent-text);
+  padding: 8px 16px; border-radius: 8px; font-size: 0.95rem;
+  pointer-events: none;
+}
 .card .desc { margin: 0 0 12px; color: var(--muted); }
 
 .label {

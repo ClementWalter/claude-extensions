@@ -71,6 +71,36 @@
       });
       bar.hidden = false;
     })();
+
+    // A card's name copies its link; a shared link opens that card's setup steps.
+    (function () {
+      function openTarget() {
+        var card = location.hash && document.getElementById(location.hash.slice(1));
+        var details = card && card.querySelector("details");
+        if (details) details.open = true;
+      }
+      var toast = null;
+      document.querySelectorAll(".card .anchor").forEach(function (a) {
+        a.addEventListener("click", function () {
+          var url = a.href;
+          if (!navigator.clipboard) return;
+          navigator.clipboard.writeText(url).then(function () {
+            if (!toast) {
+              toast = document.createElement("div");
+              toast.className = "copied";
+              toast.setAttribute("role", "status");
+              document.body.appendChild(toast);
+            }
+            toast.textContent = "Link copied";
+            toast.hidden = false;
+            clearTimeout(toast.timer);
+            toast.timer = setTimeout(function () { toast.hidden = true; }, 1600);
+          }).catch(function () {});
+        });
+      });
+      window.addEventListener("hashchange", openTarget);
+      openTarget();
+    })();
   </script>
 </body>
 </html>
