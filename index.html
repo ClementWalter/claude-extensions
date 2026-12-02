@@ -117,12 +117,12 @@
         <h3><a class="anchor" href="#x" title="Link to this extension">X (Twitter)</a></h3>
         <p class="desc">Read your X likes, bookmarks, home feed, threads, profiles and search from Claude.</p>
         <p class="label">What you need</p>
-        <ul class="needs"><li>An X account</li><li>Signed in at x.com in Chrome, Arc, Brave or Edge</li></ul>
+        <ul class="needs"><li>An X account</li><li>Signed in at x.com in Chrome, Arc, Brave, Edge or Dia</li></ul>
         <p class="risk"><strong>Good to know.</strong> Reuses your website login and talks to the site's private, unofficial API, as you. The site can change it at any time, which can break the extension until it is updated.</p>
         <details>
           <summary>Setup steps</summary>
           <p>Read-only: the extension never posts, likes or follows.</p>
-          <ol><li>Sign in at <a href="https://x.com" rel="noopener">https://x.com</a> in Google Chrome (or Arc, Brave or Edge) on this Mac.</li><li>Ask Claude, for example: "what did I bookmark on X this week?" or "summarize this thread: <a href="https://x.com/…" rel="noopener">https://x.com/…</a>". The extension reads your X session from the browser.</li><li>The first time, macOS may ask whether to allow access to "Chrome Safe Storage": click Always Allow.</li></ol>
+          <ol><li>Sign in at <a href="https://x.com" rel="noopener">https://x.com</a> in Google Chrome (or Arc, Brave, Edge or Dia) on this Mac.</li><li>Ask Claude, for example: "what did I bookmark on X this week?" or "summarize this thread: <a href="https://x.com/…" rel="noopener">https://x.com/…</a>". The extension reads your X session from the browser.</li><li>The first time, macOS may ask whether to allow access to "Chrome Safe Storage": click Always Allow.</li></ol>
           <p>If several X accounts are signed in, tell Claude which handle to use, or fill the Account setting of this extension.</p>
         </details>
         <p class="actions">
@@ -156,14 +156,14 @@
         <h3><a class="anchor" href="#notion" title="Link to this extension">Notion</a></h3>
         <p class="desc">Read, search and edit your Notion workspace from Claude, as yourself.</p>
         <p class="label">What you need</p>
-        <ul class="needs"><li>Signed in at notion.so in Chrome, Arc, Brave or Edge</li></ul>
+        <ul class="needs"><li>Signed in at notion.so in Chrome, Arc, Brave, Edge or Dia</li></ul>
         <p class="risk"><strong>Good to know.</strong> Reuses your website login and talks to the site's private, unofficial API, as you. The site can change it at any time, which can break the extension until it is updated.</p>
         <details>
           <summary>Setup steps</summary>
           <p>Search your Notion workspace, read pages and databases (with filters and chosen columns), list comments including resolved ones, and create or edit pages, rows and comments.</p>
           <p>Unlike Notion's official connector, this extension acts as the account you are signed in with: it sees every page and database that account can see, with no integration to add page by page. Every change it makes appears in Notion under your name.</p>
           <p>Setup:</p>
-          <ol><li>In Google Chrome (or Arc, Brave or Edge) on this Mac, sign in at <a href="https://www.notion.so" rel="noopener">https://www.notion.so</a>.</li><li>In Claude, ask: "connect my Notion". The first time, macOS asks whether <code>security</code> may use the "Chrome Safe Storage" keychain item: type your Mac password and click Always Allow. This copies your Notion session from Chrome into the extension; nothing is sent anywhere but Notion.</li><li>Ask away, for example: "search my Notion for the onboarding checklist".</li></ol>
+          <ol><li>In Google Chrome (or Arc, Brave, Edge or Dia) on this Mac, sign in at <a href="https://www.notion.so" rel="noopener">https://www.notion.so</a>.</li><li>In Claude, ask: "connect my Notion". The first time, macOS asks whether <code>security</code> may use the "Chrome Safe Storage" keychain item: type your Mac password and click Always Allow. This copies your Notion session from Chrome into the extension; nothing is sent anywhere but Notion.</li><li>Ask away, for example: "search my Notion for the onboarding checklist".</li></ol>
           <p>Several workspaces: Claude picks the first one and tells you the others. Ask "connect my Notion workspace &lt;name&gt;" to switch, or type the workspace name in this extension's settings.</p>
           <p>When Notion signs you out (Claude will say the session expired), sign in at notion.so in Chrome again and ask Claude to connect once more.</p>
           <p>Creating, editing or deleting anything in Notion always asks you first. Exported agent settings are saved in Downloads/Notion.</p>
@@ -262,7 +262,7 @@
           <p>miLibris runs the digital kiosk (liseuse) of many French titles, on addresses like digital.franc-tireur.fr. This extension reads the issues you subscribe to: tables of contents, articles as text, full-text search, and readable PDFs of whole issues.</p>
           <p>Setup:</p>
           <ol><li>In Google Chrome (or Arc, Brave, Edge), open your title's digital kiosk and sign in with your subscriber account.</li><li>In Claude, ask: "list my miLibris kiosks". The first time, macOS asks whether <code>security</code> may use the "Chrome Safe Storage" keychain item: type your Mac password and click Always Allow. This is how the extension reuses your browser session; nothing is sent anywhere else.</li><li>If you subscribe to several kiosks, put the one you read most in this extension's settings (Kiosk address), or name it when you ask.</li></ol>
-          <p>PDFs and issue archives are saved in Downloads/milibris. If a request says the session is missing, sign in to the kiosk in Chrome again and ask once more.</p>
+          <p>PDFs and issue archives are saved in Downloads/milibris. The signed-in session is also saved in ~/.config/milibris-cli/config.json (readable only by you), so the extension keeps working while Chrome is closed. If a request says the session is missing or expired, sign in to the kiosk in Chrome again and ask once more.</p>
         </details>
         <p class="actions">
           <a class="button" href="https://github.com/ClementWalter/milibris-cli/releases/latest/download/milibris-cli.mcpb" download>Download</a>
@@ -303,7 +303,7 @@
           <p>Reads your MyOralia (Oralia) co-owner space: your building and shares, the account statement and balance, general meetings, the agency's contacts, the agenda, and every PDF document, which it can save to your Mac.</p>
           <p>Setup:</p>
           <ol><li>In Google Chrome, sign in at <a href="https://myoralia.fr" rel="noopener">https://myoralia.fr</a> with your co-owner account.</li><li>In Claude, ask: "connect my MyOralia account". macOS asks whether <code>security</code> may use the "Chrome Safe Storage" keychain item: type your Mac password and click Always Allow. This copies your Chrome session into the extension; nothing is sent anywhere else.</li></ol>
-          <p>When MyOralia signs you out (Claude will say the session expired), sign in at myoralia.fr in Chrome again and ask Claude to connect once more. Documents are saved in the Download folder from this extension's settings (Downloads/MyOralia by default).</p>
+          <p>When MyOralia signs you out, sign in at myoralia.fr in Chrome again: the extension picks up the new Chrome session on its next request (asking Claude to connect also works). The session is kept on this Mac only (~/.config/myoralia-cli, readable by you alone), unless you use the optional claudine-secret vault broker and run <code>myoralia auth-sync</code> in a terminal to store it in your 1Password vault. Documents are saved in the Download folder from this extension's settings (Downloads/MyOralia by default).</p>
         </details>
         <p class="actions">
           <a class="button" href="https://github.com/ClementWalter/myoralia-cli/releases/latest/download/myoralia-cli.mcpb" download>Download</a>
@@ -314,14 +314,14 @@
         <h3><a class="anchor" href="#matera" title="Link to this extension">Matera</a></h3>
         <p class="desc">Read your Matera co-ownership account from Claude: documents, general meetings, accounts, and a full copy of every file.</p>
         <p class="label">What you need</p>
-        <ul class="needs"><li>A Matera co-owner account</li><li>Signed in at app.matera.eu in Chrome, Arc, Brave or Edge</li></ul>
+        <ul class="needs"><li>A Matera co-owner account</li><li>Signed in at app.matera.eu in Chrome, Arc, Brave, Edge or Dia</li></ul>
         <p class="risk"><strong>Good to know.</strong> Reuses your website login and talks to the site's private, unofficial API, as you. The site can change it at any time, which can break the extension until it is updated.</p>
         <details>
           <summary>Setup steps</summary>
           <p>Reads your Matera (syndic de copropriété) space at app.matera.eu as you: every document your account can see (meeting notices and minutes, fund calls, invoices, quotes, contracts), the general meetings, the accounting years and the general ledger, and can copy all the documents to your Mac in Matera's folder layout.</p>
           <p>Setup:</p>
-          <ol><li>In Google Chrome (or Arc, Brave, Edge), sign in at <a href="https://app.matera.eu" rel="noopener">https://app.matera.eu</a> and keep the tab open or reload it before you ask Claude.</li><li>In Claude, ask: "connect my Matera account", then for example "list the documents of the next general meeting" or "copy all my Matera documents to my Mac".</li></ol>
-          <p>The extension reads the short-lived access token the Matera website keeps in your browser and never stores or renews it, so it cannot sign you out. If Claude says no live token was found, reload app.matera.eu in Chrome and ask again. Documents are saved in the Download folder from this extension's settings (Downloads/matera by default).</p>
+          <ol><li>In Google Chrome (or Arc, Brave, Edge, Dia), sign in at <a href="https://app.matera.eu" rel="noopener">https://app.matera.eu</a> and keep the tab open or reload it before you ask Claude.</li><li>In Claude, ask: "connect my Matera account", then for example "list the documents of the next general meeting" or "copy all my Matera documents to my Mac".</li></ol>
+          <p>The extension reads the short-lived access token the Matera website keeps in your browser and never renews it, so it cannot sign you out. (The separate <code>matera login</code> that keeps a long-lived session is a Terminal command and is not available from Claude.) It keeps a private copy of that token on your Mac (~/.config/matera-cli/config.json) until it expires; ask "is my Matera session saved?" to see where it is and when it expires. If Claude says no live token was found, reload app.matera.eu in Chrome and ask again. Documents are saved in the Download folder from this extension's settings (Downloads/matera by default).</p>
         </details>
         <p class="actions">
           <a class="button" href="https://github.com/ClementWalter/matera-cli/releases/latest/download/matera-cli.mcpb" download>Download</a>
@@ -332,13 +332,13 @@
         <h3><a class="anchor" href="#rentalready" title="Link to this extension">RentalReady</a></h3>
         <p class="desc">Read your RentalReady owner space from Claude: bookings, revenue, occupancy and property details.</p>
         <p class="label">What you need</p>
-        <ul class="needs"><li>A RentalReady owner account</li><li>Signed in at pms.rentalready.io in Chrome, Arc, Brave or Edge</li></ul>
+        <ul class="needs"><li>A RentalReady owner account</li><li>Signed in at pms.rentalready.io in Chrome, Arc, Brave, Edge or Dia</li></ul>
         <p class="risk"><strong>Good to know.</strong> Reuses your website login and talks to the site's private, unofficial API, as you. The site can change it at any time, which can break the extension until it is updated.</p>
         <details>
           <summary>Setup steps</summary>
           <p>Reads the RentalReady owner portal (pms.rentalready.io) as you: this month's occupancy and net revenue, every reservation with its financial breakdown (rent, commission, cleaning, platform fees, tourist tax), monthly totals, a year-end projection, and your property's details.</p>
           <p>Setup:</p>
-          <ol><li>In Google Chrome (or Arc, Brave, Edge), sign in to <a href="https://pms.rentalready.io" rel="noopener">https://pms.rentalready.io</a> with your owner account, including the two-factor code.</li><li>In Claude, ask: "how is my RentalReady rental doing this month?". The first time, macOS asks whether <code>security</code> may use the browser's "Safe Storage" keychain item: type your Mac password and click Always Allow. This is how the extension reuses your browser session; nothing is sent anywhere else.</li></ol>
+          <ol><li>In Google Chrome (or Arc, Brave, Edge, Dia), sign in to <a href="https://pms.rentalready.io" rel="noopener">https://pms.rentalready.io</a> with your owner account, including the two-factor code.</li><li>In Claude, ask: "how is my RentalReady rental doing this month?". The first time, macOS asks whether <code>security</code> may use the browser's "Safe Storage" keychain item: type your Mac password and click Always Allow. This is how the extension reuses your browser session; nothing is sent anywhere else.</li></ol>
           <p>The portal signs you out after about two weeks. When Claude says the session expired, sign in to pms.rentalready.io in Chrome again and ask once more.</p>
         </details>
         <p class="actions">
@@ -357,7 +357,7 @@
           <p>Reads your Doctolib patient account as you: the patients on the account (you and your relatives), your upcoming and past appointments, and the documents practitioners shared with you (prescriptions, invoices, certificates), which it can save to your Mac. Without signing in, it searches practitioners in a city, lists their visit reasons and open slots, and ranks them by earliest availability. It never books or cancels an appointment.</p>
           <p>Setup:</p>
           <ol><li>In Google Chrome (or Arc, Brave, Edge, Dia), sign in at <a href="https://www.doctolib.fr" rel="noopener">https://www.doctolib.fr</a>.</li><li>In Claude, ask: "connect my Doctolib account", then for example "when is my next appointment?", "download my latest prescription" or "find a dentist in Paris with a slot this week".</li></ol>
-          <p>If macOS asks to let "security" use your browser's Safe Storage key, click Always Allow: that is how the extension reads your Doctolib session. If Claude says no session was found, sign in again at doctolib.fr and ask again. Opening a document marks it as read on Doctolib. Documents are saved in the Download folder from this extension's settings (Downloads/doctolib by default).</p>
+          <p>If macOS asks to let "security" use your browser's Safe Storage key, click Always Allow: that is how the extension reads your Doctolib session. If Claude says no session was found, sign in again at doctolib.fr and ask again. The session is saved on your Mac (~/.config/doctolib-cli, readable only by you) and, if you use the Claudine vault, in your 1Password, so your other machines can read your account; ask "sync my Doctolib session" after signing in again. Opening a document marks it as read on Doctolib. Documents are saved in the Download folder from this extension's settings (Downloads/doctolib by default).</p>
         </details>
         <p class="actions">
           <a class="button" href="https://github.com/ClementWalter/doctolib-cli/releases/latest/download/doctolib-cli.mcpb" download>Download</a>
@@ -368,13 +368,13 @@
         <h3><a class="anchor" href="#deezer" title="Link to this extension">Deezer</a></h3>
         <p class="desc">Search Deezer and manage your likes and playlists from Claude.</p>
         <p class="label">What you need</p>
-        <ul class="needs"><li>Nothing for search and charts</li><li>For your likes and playlists: signed in at deezer.com in Chrome, Arc, Brave or Edge</li></ul>
+        <ul class="needs"><li>Nothing for search and charts</li><li>For your likes and playlists: signed in at deezer.com in Chrome, Arc, Brave, Edge or Dia</li></ul>
         <p class="risk"><strong>Good to know.</strong> Your account features reuse your Deezer login and Deezer's private, unofficial web API, as you. Deezer can change it at any time, which can break them until the extension is updated.</p>
         <details>
           <summary>Setup steps</summary>
           <p>Search tracks, albums and artists, browse charts and an artist's top tracks and radio: no setup needed.</p>
           <p>To use your own account (likes, playlists, Flow, listening history):</p>
-          <ol><li>Log in at <a href="https://www.deezer.com" rel="noopener">https://www.deezer.com</a> in Google Chrome (or Arc, Brave or Edge) on this Mac.</li><li>Ask Claude, for example: "what are my latest Deezer likes?". The extension reads your Deezer session from the browser.</li><li>The first time, macOS may ask whether to allow access to "Chrome Safe Storage": click Always Allow.</li></ol>
+          <ol><li>Log in at <a href="https://www.deezer.com" rel="noopener">https://www.deezer.com</a> in Google Chrome (or Arc, Brave, Edge or Dia) on this Mac.</li><li>Ask Claude, for example: "what are my latest Deezer likes?". The extension reads your Deezer session from the browser.</li><li>The first time, macOS may ask whether to allow access to "Chrome Safe Storage": click Always Allow.</li></ol>
           <p>If that does not work, paste your arl cookie into this extension's settings instead (deezer.com → View → Developer → Developer Tools → Application → Cookies → arl).</p>
           <p>Liking a track or changing a playlist always asks you first.</p>
         </details>
@@ -399,6 +399,24 @@
         <p class="actions">
           <a class="button" href="https://github.com/ClementWalter/caf-cli/releases/latest/download/caf-cli.mcpb" download>Download</a>
           <a class="source" href="https://github.com/ClementWalter/caf-cli" rel="noopener">Source code</a>
+        </p>
+      </article>
+      <article class="card" id="monoprix">
+        <h3><a class="anchor" href="#monoprix" title="Link to this extension">Monoprix</a></h3>
+        <p class="desc">Search Monoprix products and fill your courses.monoprix.fr cart from Claude.</p>
+        <p class="label">What you need</p>
+        <ul class="needs"><li>A courses.monoprix.fr account</li><li>Signed in at courses.monoprix.fr in Chrome, Arc, Brave, Edge or Dia</li></ul>
+        <p class="risk"><strong>Good to know.</strong> Reuses your website login and talks to the site's private, unofficial API, as you. The site can change it at any time, which can break the extension until it is updated.</p>
+        <details>
+          <summary>Setup steps</summary>
+          <p>Shops on courses.monoprix.fr as you: searches products (your favourites first), shows prices, promotions, ingredients and allergens, lists your favourites and usual products, and reads and fills your cart. It never books a delivery slot, checks out or pays: you finish the order on the website.</p>
+          <p>Setup:</p>
+          <ol><li>In Google Chrome (or Arc, Brave, Edge, Dia), sign in at <a href="https://courses.monoprix.fr" rel="noopener">https://courses.monoprix.fr</a>.</li><li>In Claude, ask: "check my Monoprix connection", then for example "add milk, eggs and bread to my Monoprix cart" or "what is in my Monoprix cart?".</li></ol>
+          <p>If macOS asks to let "security" use your browser's Safe Storage key, click Always Allow: that is how the extension reads your Monoprix session. If Claude says the session expired or the anti-bot shield wants a fresh token, open courses.monoprix.fr in your browser and ask again.</p>
+        </details>
+        <p class="actions">
+          <a class="button" href="https://github.com/ClementWalter/monoprix-cli/releases/latest/download/monoprix-cli.mcpb" download>Download</a>
+          <a class="source" href="https://github.com/ClementWalter/monoprix-cli" rel="noopener">Source code</a>
         </p>
       </article>
       <article class="card" id="impots">
@@ -445,14 +463,14 @@
         <h3><a class="anchor" href="#oz-audits" title="Link to this extension">OpenZeppelin Audits</a></h3>
         <p class="desc">Read OpenZeppelin audit reports and respond to their issues from Claude.</p>
         <p class="label">What you need</p>
-        <ul class="needs"><li>Access to your project on audits.openzeppelin.com</li><li>Signed in there in Google Chrome</li></ul>
+        <ul class="needs"><li>Access to your project on audits.openzeppelin.com</li><li>Signed in there in Google Chrome or Dia</li></ul>
         <p class="risk"><strong>Good to know.</strong> Reuses your website login and talks to the site's private, unofficial API, as you. The site can change it at any time, which can break the extension until it is updated.</p>
         <details>
           <summary>Setup steps</summary>
           <p>Reads the audit reports of your project on audits.openzeppelin.com, and can submit, edit or remove your team's official response to an issue.</p>
           <p>Setup:</p>
-          <ol><li>Install Google Chrome if it is not on this Mac, and sign in at <a href="https://audits.openzeppelin.com" rel="noopener">https://audits.openzeppelin.com</a> in it.</li><li>Open your project there and copy the part of the address after audits.openzeppelin.com/ (for example your-org). Paste it into this extension's Organization setting.</li><li>Ask Claude, for example: "list our OpenZeppelin audits". The extension reads your session from Chrome. The first time, macOS may ask whether to allow access to "Chrome Safe Storage": click Always Allow.</li></ol>
-          <p>When the session expires, sign in again in Chrome and retry. Submitting, editing or removing a response always asks you first.</p>
+          <ol><li>Install Google Chrome if it is not on this Mac, and sign in at <a href="https://audits.openzeppelin.com" rel="noopener">https://audits.openzeppelin.com</a> in it (or in Dia).</li><li>Open your project there and copy the part of the address after audits.openzeppelin.com/ (for example your-org). Paste it into this extension's Organization setting.</li><li>Ask Claude, for example: "list our OpenZeppelin audits". The extension reads your session from Chrome or Dia. The first time, macOS may ask whether to allow access to "Chrome Safe Storage" (or "Dia Safe Storage"): click Always Allow.</li></ol>
+          <p>When the session expires, sign in again in Chrome or Dia and retry. Submitting, editing or removing a response always asks you first.</p>
         </details>
         <p class="actions">
           <a class="button" href="https://github.com/ClementWalter/oz-audits-cli/releases/latest/download/oz-audits-cli.mcpb" download>Download</a>
